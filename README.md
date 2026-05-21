@@ -3,8 +3,6 @@
 ## Description
 
 QGIS toolbar plugin that enable quick switching of the map Preview Mode for colour blind friendly map design.
-Created using [Plugin Builder](https://plugins.qgis.org/plugins/pluginbuilder/).
-
 
 ## Setup
 
@@ -46,5 +44,5 @@ Created using [Plugin Builder](https://plugins.qgis.org/plugins/pluginbuilder/).
 
 
 ## Requirements
-- QGIS 3.x (untested with Qt6)
+- QGIS 3.x and QGIS 4.x
 

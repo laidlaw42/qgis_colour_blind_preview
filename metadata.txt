@@ -1,8 +1,9 @@
 [general]
 name=Colour Blind Preview
 qgisMinimumVersion=3.0
+qgisMaximumVersion=4.99
 description=Toolbar plugin that allows easy switching of the map preview mode for colour blind friendly map designers
-version=1.1
+version=1.2
 author=laidlaw42
 email=laidlaw@duck.com
 about=Usage:
@@ -23,7 +24,7 @@ repository=https://github.com/laidlaw42/qgis_colour_blind_preview
 
 ; Recommended items:
 hasProcessingProvider=False
-; changelog=v1.1 Initial commit
+; changelog=v1.1 Initial commit, v1.2 introduces Qt6 and QGIS 4 compatability
 
 ; Tags are comma separated with spaces allowed
 tags=colorblind, colourblind, accessibility, preview, monochrome, achromatopsia, protanopia, deuteranopia, tritanopia

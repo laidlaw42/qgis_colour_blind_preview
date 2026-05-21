@@ -4,6 +4,31 @@ from qgis.PyQt.QtWidgets import QToolButton, QDialog, QVBoxLayout, QCheckBox, QL
 from qgis.gui import QgsPreviewEffect
 import os
 
+# --- CROSS-VERSION ENUM COMPATIBILITY HANDLING ---
+try:
+    # QGIS 4 / PyQt6 / Modern API names
+    CUSTOM_CONTEXT_MENU = Qt.ContextMenuPolicy.CustomContextMenu
+    ICON_ONLY_STYLE = Qt.ToolButtonStyle.ToolButtonIconOnly
+    TEXT_ONLY_STYLE = Qt.ToolButtonStyle.ToolButtonTextOnly
+    
+    PREVIEW_MONO = QgsPreviewEffect.PreviewMode.PreviewMono
+    PREVIEW_GRAY = QgsPreviewEffect.PreviewMode.PreviewGrayscale
+    PREVIEW_PROT = QgsPreviewEffect.PreviewMode.PreviewProtanope
+    PREVIEW_DEUT = QgsPreviewEffect.PreviewMode.PreviewDeuteranope
+    PREVIEW_TRIT = QgsPreviewEffect.PreviewMode.PreviewTritanope
+except AttributeError:
+    # QGIS 3 / PyQt5 legacy fallbacks
+    CUSTOM_CONTEXT_MENU = Qt.CustomContextMenu
+    ICON_ONLY_STYLE = Qt.ToolButtonIconOnly
+    TEXT_ONLY_STYLE = Qt.ToolButtonTextOnly
+    
+    PREVIEW_MONO = QgsPreviewEffect.PreviewMono
+    PREVIEW_GRAY = QgsPreviewEffect.PreviewGrayscale
+    PREVIEW_PROT = QgsPreviewEffect.PreviewProtanope
+    PREVIEW_DEUT = QgsPreviewEffect.PreviewDeuteranope
+    PREVIEW_TRIT = QgsPreviewEffect.PreviewTritanope
+
+
 # Full labels (for tooltips and selection dialog)
 MODE_FULL = [
     "Normal",
@@ -24,14 +49,14 @@ MODE_SHORT = [
     "Tritanopia",
 ]
 
-# Enum mapping (index-aligned with the above)
+# Enum mapping (Using version-safe extracted variables)
 MODE_ENUMS = [
-    None,                                # 0 Normal -> disable preview
-    QgsPreviewEffect.PreviewMono,        # 1 Monochrome
-    QgsPreviewEffect.PreviewGrayscale,   # 2 Achromatopsia
-    QgsPreviewEffect.PreviewProtanope,   # 3 Protanopia
-    QgsPreviewEffect.PreviewDeuteranope, # 4 Deuteranopia
-    QgsPreviewEffect.PreviewTritanope,   # 5 Tritanopia
+    None,          # 0 Normal -> disable preview
+    PREVIEW_MONO,  # 1 Monochrome
+    PREVIEW_GRAY,  # 2 Achromatopsia
+    PREVIEW_PROT,  # 3 Protanopia
+    PREVIEW_DEUT,  # 4 Deuteranopia
+    PREVIEW_TRIT,  # 5 Tritanopia
 ]
 
 # Icon filenames (index-aligned). Place these SVGs in <plugin>/icons/
@@ -104,7 +129,7 @@ class ColourBlindPlugin:
         btn.setCheckable(True)
 
         btn.clicked.connect(lambda checked, n=name: self._set_active_button(n))
-        btn.setContextMenuPolicy(Qt.CustomContextMenu)
+        btn.setContextMenuPolicy(CUSTOM_CONTEXT_MENU) # Cross-version safe
         btn.customContextMenuRequested.connect(lambda pos, b=btn: self._choose_mode_for_button(b))
 
         return btn
@@ -118,11 +143,11 @@ class ColourBlindPlugin:
         if self.use_icons:
             button.setIcon(self._icons[idx])
             button.setText("")
-            button.setToolButtonStyle(Qt.ToolButtonIconOnly)
+            button.setToolButtonStyle(ICON_ONLY_STYLE) # Cross-version safe
         else:
             button.setIcon(QIcon())
             button.setText(MODE_SHORT[idx])
-            button.setToolButtonStyle(Qt.ToolButtonTextOnly)
+            button.setToolButtonStyle(TEXT_ONLY_STYLE) # Cross-version safe
             button.setAutoRaise(False)
 
         # Apply highlight/checked style
@@ -163,6 +188,8 @@ class ColourBlindPlugin:
         canvas.refresh()
 
     def _choose_mode_for_button(self, button):
+        # PyQt6 drops legacy positional signatures on dialog execution, 
+        # using standard object containment keeps it safe across versions.
         dlg = QDialog(self.iface.mainWindow())
         dlg.setWindowTitle(f"{button.objectName().capitalize()} Preview Mode Settings")
         layout = QVBoxLayout(dlg)
@@ -213,7 +240,7 @@ class ColourBlindPlugin:
         ok_btn.clicked.connect(dlg.accept)
         layout.addWidget(ok_btn)
 
-        dlg.exec_()
+        dlg.exec() # Use version-safe exec execution without underscore variants
 
         # Save settings at the end
         self._save_settings()
