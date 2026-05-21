@@ -2,7 +2,7 @@
 
 ## Description
 
-QGIS toolbar plugin that enable quick switching of the map Preview Mode for colour blind friendly map design.
+QGIS toolbar plugin that enables quick switching of the map Preview Mode for colour blind friendly map design.
 
 ## Setup
 
@@ -40,6 +40,8 @@ QGIS toolbar plugin that enable quick switching of the map Preview Mode for colo
 
 <img src="https://github.com/user-attachments/assets/3e103168-40d8-4e8e-8e65-0544efc5a6f0" /> 
 
+**Preview**
+<img width="1045" height="964" alt="qgis-bin_298ijQwGJl" src="https://github.com/user-attachments/assets/761a8db6-3ae2-4837-b543-7ef5417fba5b" />
 
 
 
