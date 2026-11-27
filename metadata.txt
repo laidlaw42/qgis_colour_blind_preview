@@ -1,7 +1,8 @@
 [general]
 name=Colour Blind Preview
-qgisMinimumVersion=3.0
+qgisMinimumVersion=3.18
 qgisMaximumVersion=4.99
+supportsQt6=True
 description=Toolbar plugin that allows easy switching of the map preview mode for colour blind friendly map designers
 version=1.2
 author=laidlaw42

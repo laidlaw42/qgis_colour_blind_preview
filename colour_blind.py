@@ -115,6 +115,10 @@ class ColourBlindPlugin:
         self._apply_preview_mode()
 
     def unload(self):
+        canvas = self.iface.mapCanvas()
+        if canvas.previewModeEnabled():
+            canvas.setPreviewModeEnabled(False)
+            canvas.refresh()
         if self.toolbar:
             self.iface.mainWindow().removeToolBar(self.toolbar)
             self.toolbar = None
